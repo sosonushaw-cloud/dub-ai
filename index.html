@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DUB AI - Video Dubbing</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f5fb;
+      color: #202033;
+    }
+
+    header {
+      background: #ffffff;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid #e5e5ee;
+    }
+
+    header h1 {
+      margin: 0;
+      color: #6946e8;
+      font-size: 30px;
+    }
+
+    header p {
+      color: #777;
+      margin-bottom: 0;
+    }
+
+    main {
+      width: 92%;
+      max-width: 600px;
+      margin: 35px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 5px 25px #0000000d;
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 20px 0 9px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 9px;
+      font-size: 15px;
+      background: white;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 9px;
+      background: #6946e8;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background: #5131c7;
+    }
+
+    .note {
+      color: #777;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>DUB AI</h1>
+    <p>AI Video Dubbing</p>
+  </header>
+
+  <main>
+    <h2>Translate Your Video</h2>
+
+    <form id="dubForm">
+
+      <label for="youtube">YouTube Video Link</label>
+      <input
+        type="url"
+        id="youtube"
+        placeholder="Paste YouTube link here"
+      >
+
+      <p class="note">Or upload your own video</p>
+
+      <label for="video">Upload Video</label>
+      <input
+        type="file"
+        id="video"
+        accept="video/*"
+      >
+
+      <label for="source">Original Language</label>
+      <select id="source">
+        <option value="auto">Auto Detect</option>
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+        <option value="ja">Japanese</option>
+        <option value="ko">Korean</option>
+        <option value="es">Spanish</option>
+      </select>
+
+      <label for="target">Dub Into</label>
+      <select id="target">
+        <option value="hi">Hindi</option>
+        <option value="en">English</option>
+        <option value="ja">Japanese</option>
+        <option value="ko">Korean</option>
+        <option value="es">Spanish</option>
+      </select>
+
+      <button type="submit">Start Dubbing</button>
+
+      <p id="message" class="note">
+        Your dubbed video will appear here.
+      </p>
+
+      <a id="download" hidden download="dubbed-video.mp4">
+        <button type="button">Download Dubbed Video</button>
+      </a>
+
+    </form>
+  </main>
+
+  <footer>
+    © 2026 DUB AI
+  </footer>
+
+  <script>
+    const form = document.getElementById("dubForm");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const youtube = document.getElementById("youtube").value;
+      const video = document.getElementById("video").files[0];
+      const message = document.getElementById("message");
+
+      if (!youtube && !video) {
+        message.textContent = "Please paste a link or upload a video.";
+        return;
+      }
+
+      message.textContent =
+        "Your video is selected. AI dubbing service will be connected in the next step.";
+    });
+  </script>
+
+</body>
+</html>
